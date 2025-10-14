@@ -1,0 +1,36 @@
+import speech_recognition as sr
+
+def listen_command():
+    recognizer = sr.Recognizer()
+    with sr.Microphone() as source:
+        print("Listening...")
+        recognizer.adjust_for_ambient_noise(source)
+        audio = recognizer.listen(source)
+    try:
+        text = recognizer.recognize_google(audio)
+        print("You said:", text)
+        return text.lower()
+    except sr.UnknownValueError:
+        print("Sorry, I didn't catch that.")
+        return ""
+    except sr.RequestError:
+        print("Speech service error.")
+        return ""
+
+def main():
+    print("Say 'exit' to quit.")
+    while True:
+        command = listen_command()
+        if "exit" in command:
+            print("Exiting...")
+            break
+        elif "hello" in command:
+            print("Hello! How can I help you?")
+        elif "time" in command:
+            from datetime import datetime
+            print("Current time is", datetime.now().strftime("%H:%M"))
+        else:
+            print("Command not recognized.")
+
+if __name__ == "__main__":
+    main()
